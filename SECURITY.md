@@ -1,0 +1,15 @@
+# Securitybeleid
+
+## Ondersteunde versie
+
+Beveiligingsmeldingen worden beoordeeld voor de actuele release **v1.0.0** en de huidige `main`-branch. Er is geen vaste ondersteuningstermijn toegezegd.
+
+## Een kwetsbaarheid melden
+
+Gebruik bij voorkeur [GitHub Private Vulnerability Reporting](https://github.com/roelsroels/slim-verwarmen/security/advisories/new) als deze functie voor de repository is ingeschakeld.
+
+Als private melding niet beschikbaar is, deel dan geen reproduceerbare exploits, geheimen of persoonsgegevens in een openbare issue. Zoek eerst een privécontactmogelijkheid bij de repositorybeheerder.
+
+## Reikwijdte
+
+De tool toont **indicatieve** verwarmingskosten; hij bestuurt geen verwarmingsinstallatie. Instellingen worden in de browser opgeslagen; weer- en prijsgegevens komen van externe API's. GitHub CodeQL scant de JavaScript-broncode, maar een groene scan is geen beveiligingsgarantie.

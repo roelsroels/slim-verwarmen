@@ -1,5 +1,14 @@
 # Slim verwarmen
 
+[![GitHub Pages](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml)
+[![CodeQL](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/roelsroels/slim-verwarmen?label=release)](https://github.com/roelsroels/slim-verwarmen/releases/latest)
+[![Security policy](https://img.shields.io/badge/security-policy-blue)](SECURITY.md)
+[![Last commit](https://img.shields.io/github/last-commit/roelsroels/slim-verwarmen)](https://github.com/roelsroels/slim-verwarmen/commits/main)
+[![Open issues](https://img.shields.io/github/issues/roelsroels/slim-verwarmen)](https://github.com/roelsroels/slim-verwarmen/issues)
+
+**Live:** https://roelsroels.github.io/slim-verwarmen/
+
 Een statische, eenvoudige webtool die de verwarmingskosten vergelijkt van:
 
 - een configureerbare airco/warmtepomp;
@@ -34,7 +43,11 @@ docker compose down
 
 De openbare Pages-versie staat op `https://roelsroels.github.io/slim-verwarmen/`. De workflow in `.github/workflows/github-pages.yml` publiceert `dist/` na iedere wijziging en vraagt iedere 15 minuten een update van statische prijs-snapshots van EnergyZero aan. De daadwerkelijke frequentie hangt af van GitHub Actions. Daardoor heeft de Pages-versie geen serverproxy of toegangssleutel nodig.
 
-De voettekst toont de versie van de daadwerkelijk gepubliceerde GitHub Pages-build als `Versie 1.0.<runnummer>`, automatisch gegenereerd uit het GitHub Actions-runnummer. Bij periodieke prijsupdates verandert dit buildnummer ook als de applicatiecode gelijk blijft. Lokaal en in Docker staat standaard `Versie 1.0.0`.
+De voettekst toont de applicatieversie `1.0.0` en bij GitHub Pages apart het automatisch gegenereerde Actions-buildnummer (`Versie 1.0.0 (build N)`). Periodieke prijsupdates verhogen alleen het buildnummer, niet de releaseversie. Lokaal en in Docker staat `Versie 1.0.0`.
+
+## Beveiliging
+
+De [CodeQL-workflow](.github/workflows/codeql.yml) analyseert JavaScript op pushes, pull requests en wekelijks. Een geslaagde workflow betekent dat de scan is uitgevoerd, niet dat de toepassing gegarandeerd vrij is van kwetsbaarheden. Zie [SECURITY.md](SECURITY.md) voor de meldprocedure. De GitHub Pages-workflow heeft uitsluitend de voor publicatie noodzakelijke permissies; een eenmalige v1.0.0-releaseworkflow heeft apart `contents: write` nodig voor de release.
 
 ## Rekenmethode
 

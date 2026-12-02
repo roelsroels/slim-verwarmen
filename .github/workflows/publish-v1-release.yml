@@ -1,0 +1,35 @@
+name: Publish v1.0.0 release
+
+# One-time publication, triggered only when this workflow file is introduced on main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v1-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Create GitHub release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release v1.0.0 already exists.'
+          else
+            gh release create v1.0.0 \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title 'Slim verwarmen v1.0.0' \
+              --notes-file .github/release-notes-v1.0.0.md \
+              --latest
+          fi
