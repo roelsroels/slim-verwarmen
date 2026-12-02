@@ -34,6 +34,8 @@ docker compose down
 
 De openbare Pages-versie staat op `https://roelsroels.github.io/slim-verwarmen/`. De workflow in `.github/workflows/github-pages.yml` publiceert `dist/` na iedere wijziging en vraagt iedere 15 minuten een update van statische prijs-snapshots van EnergyZero aan. De daadwerkelijke frequentie hangt af van GitHub Actions. Daardoor heeft de Pages-versie geen serverproxy of toegangssleutel nodig.
 
+De voettekst toont de versie van de daadwerkelijk gepubliceerde GitHub Pages-build als `Versie 1.0.<runnummer>`, automatisch gegenereerd uit het GitHub Actions-runnummer. Bij periodieke prijsupdates verandert dit buildnummer ook als de applicatiecode gelijk blijft. Lokaal en in Docker staat standaard `Versie 1.0.0`.
+
 ## Rekenmethode
 
 - Warmtepomp: `elektriciteitsprijs / geschatte COP`
