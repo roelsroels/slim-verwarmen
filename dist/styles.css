@@ -219,7 +219,8 @@ footer p { margin: 0; }
 .assumption-tag.live { color: var(--lime); border-color: rgba(194, 240, 96, .25); background: rgba(194, 240, 96, .07); }
 .assumption-tag.input { color: #9ed6ff; border-color: rgba(76, 167, 255, .25); background: rgba(76, 167, 255, .07); }
 .assumption-tag.calculated { color: #ffc982; border-color: rgba(255, 170, 63, .25); background: rgba(255, 170, 63, .07); }
-.footer-meta { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 0 4px; }
+.footer-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 28px; padding: 0 4px; }
+.footer-version { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .github-link { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
 .github-link svg { width: 17px; height: 17px; fill: currentColor; }
 .github-link:hover { border-color: var(--lime); background: rgba(194, 240, 96, .08); transform: translateY(-1px); }
