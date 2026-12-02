@@ -2,6 +2,7 @@
 
 [![GitHub Pages](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml)
 [![CodeQL](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml)
+[![Deployment security](https://github.com/roelsroels/slim-verwarmen/actions/workflows/deployment-security.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/deployment-security.yml)
 [![Release](https://img.shields.io/github/v/release/roelsroels/slim-verwarmen?label=release)](https://github.com/roelsroels/slim-verwarmen/releases/latest)
 [![Security policy](https://img.shields.io/badge/security-policy-blue)](SECURITY.md)
 [![Last commit](https://img.shields.io/github/last-commit/roelsroels/slim-verwarmen)](https://github.com/roelsroels/slim-verwarmen/commits/main)
@@ -47,7 +48,9 @@ De voettekst toont de applicatieversie `1.0.0` en bij GitHub Pages apart het aut
 
 ## Beveiliging
 
-De [CodeQL-workflow](.github/workflows/codeql.yml) analyseert JavaScript op pushes, pull requests en wekelijks. Een geslaagde workflow betekent dat de scan is uitgevoerd, niet dat de toepassing gegarandeerd vrij is van kwetsbaarheden. Zie [SECURITY.md](SECURITY.md) voor de meldprocedure. De GitHub Pages-workflow heeft uitsluitend de voor publicatie noodzakelijke permissies; een eenmalige v1.0.0-releaseworkflow heeft apart `contents: write` nodig voor de release.
+De [CodeQL-workflow](.github/workflows/codeql.yml) analyseert JavaScript op pushes, pull requests en wekelijks. De [Deployment security-workflow](.github/workflows/deployment-security.yml) controleert na iedere geslaagde Pages-deployment, dagelijks en handmatig de live website: HTTPS, HSTS, `X-Content-Type-Options: nosniff`, HTML/JavaScript/CSS-MIME-types, en een beperkend CSP- en referrerbeleid in de HTML. Bij pull requests valideert dezelfde workflow het bronbeleid, zonder de nog niet gepubliceerde site te testen. Het controleprogramma is lokaal te gebruiken met `node scripts/check-deployment.mjs --local`; de live controle draait met `node scripts/check-deployment.mjs` (Node.js 22+). De checks gebruiken een alleen-lezen GitHub-token en geen geheimen.
+
+**GitHub Pages-beperking:** Anders dan de zelfgehoste Charge Nearby-site biedt GitHub Pages geen configureerbare HTTP-headers voor bijvoorbeeld `Content-Security-Policy`, `Permissions-Policy` of `X-Frame-Options`. De toegevoegde CSP werkt via een HTML-`meta`-tag en beschermt niet tegen framing op dezelfde manier als een CSP-responseheader. Het badge bewijst alleen dat de genoemde checks slagen, niet dat alle beveiligingsmaatregelen identiek aan Charge Nearby zijn. Zie [SECURITY.md](SECURITY.md) voor meldingen. De Pages-deployment gebruikt uitsluitend de noodzakelijke publicatierechten.
 
 ## Rekenmethode
 
