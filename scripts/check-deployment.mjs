@@ -1,4 +1,4 @@
-// Live deployment-security probe, adapted from charge-nearby for GitHub Pages.
+// Check the security controls of the Slim verwarmen GitHub Pages deployment.
 // Usage: node scripts/check-deployment.mjs [--local]
 // No third-party dependencies or credentials required.
 import assert from "node:assert/strict";
