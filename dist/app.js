@@ -374,7 +374,7 @@ function renderPlanner() {
   const electricityLast = forecast.electricity.at(-1)?.time?.getTime() || 0;
   const requestedHours = 24;
   const usableHours = hasLiveForecast
-    ? Math.max(1, Math.min(requestedHours, Math.ceil((electricityLast + 15 * 60 * 1000 - start.getTime()) / 3600000)))
+    ? Math.max(0, Math.min(requestedHours, Math.ceil((electricityLast + 15 * 60 * 1000 - start.getTime()) / 3600000)))
     : requestedHours;
   const slots = [];
 
@@ -405,7 +405,7 @@ function renderPlanner() {
   els.plannerNote.textContent = hasLiveForecast
     ? (slots.length === requestedHours
       ? "Doorlopende planning op gepubliceerde stroomprijzen en Open-Meteo. Voor nog onbekende gasuren geldt het laatst bekende tarief."
-      : "Nog niet alle stroomprijzen voor 24 uur bekend. De planning groeit mee zodra morgenprijzen beschikbaar zijn.")
+      : "De geladen stroomprijzen dekken nog geen 24 uur. De planning groeit zodra een nieuw prijsoverzicht met morgenprijzen is gepubliceerd.")
     : "Laatste waarden gebruikt; vernieuw voor een live planning";
   els.timelineAxis.innerHTML = slots.map((slot, index) =>
     `<span>${index % 6 === 0 ? formatPlanTime(slot.time, slot.time.toDateString() !== start.toDateString()) : ""}</span>`
