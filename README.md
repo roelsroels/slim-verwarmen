@@ -10,7 +10,7 @@ De pagina haalt de `all_in_with_vat`-prijsreeks op via de publieke EnergyZero AP
 
 Je kunt één of twee warmtebronnen actief maken. Met twee bronnen toont de tool de kostenvergelijking en mogelijke schakelmomenten. Met één bron verdwijnen de niet-relevante vergelijking en het omslagpunt, zodat alleen het kostenprofiel, de capaciteit en planning van die bron overblijven. De tool voorkomt dat beide bronnen tegelijk worden uitgezet.
 
-De 48-uursplanner vergelijkt per uur de kosten van airco, gas en — bij een hogere warmtevraag — hybride verwarmen. Verwachte schakelmomenten worden boven de tijdlijn en in een compacte lijst getoond. Wanneer toekomstige prijzen nog niet gepubliceerd zijn, wordt de planning beperkt tot de beschikbare periode.
+De doorlopende 24-uursplanner vergelijkt per uur de kosten van airco, gas en — bij een hogere warmtevraag — hybride verwarmen. Verwachte schakelmomenten worden boven de tijdlijn en in een compacte lijst getoond, ook over middernacht. Zodra gepubliceerde stroomprijzen van morgen beschikbaar zijn in de prijs-snapshot, gebruikt de planner die samen met vandaag in één voorspelling. Tot die tijd toont de planner uitsluitend de beschikbare uren. Voor uren zonder een nieuwe gasprijs rekent de planner met het laatst bekende gastarief. De browser vernieuwt de beschikbare prijsgegevens en het weer iedere 15 minuten (en bij terugkeer naar het tabblad na een langere pauze).
 
 ## Lokaal openen
 
@@ -32,7 +32,7 @@ docker compose down
 
 ## GitHub Pages
 
-De openbare Pages-versie staat op `https://roelsroels.github.io/slim-verwarmen/`. De workflow in `.github/workflows/github-pages.yml` publiceert `dist/` na iedere wijziging en vernieuwt iedere 15 minuten statische prijs-snapshots van EnergyZero. Daardoor heeft de Pages-versie geen serverproxy of toegangssleutel nodig.
+De openbare Pages-versie staat op `https://roelsroels.github.io/slim-verwarmen/`. De workflow in `.github/workflows/github-pages.yml` publiceert `dist/` na iedere wijziging en vraagt iedere 15 minuten een update van statische prijs-snapshots van EnergyZero aan. De daadwerkelijke frequentie hangt af van GitHub Actions. Daardoor heeft de Pages-versie geen serverproxy of toegangssleutel nodig.
 
 ## Rekenmethode
 

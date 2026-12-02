@@ -332,7 +332,7 @@ async function fetchEnergyZero(usageType) {
   let lastError;
   for (const source of sources) {
     try {
-      const response = await fetch(source, { headers: { Accept: "application/json" } });
+      const response = await fetch(source, { headers: { Accept: "application/json" }, cache: "no-store" });
       if (!response.ok) throw new Error(`EnergyZero ${response.status}`);
       const prices = extractPrices(await response.json());
       if (!prices.length) throw new Error("Geen prijsgegevens ontvangen");
@@ -372,9 +372,9 @@ function renderPlanner() {
   start.setMinutes(0, 0, 0);
   const hasLiveForecast = forecast.electricity.length > 0 && forecast.weather.length > 0;
   const electricityLast = forecast.electricity.at(-1)?.time?.getTime() || 0;
-  const requestedHours = 48;
+  const requestedHours = 24;
   const usableHours = hasLiveForecast
-    ? Math.max(1, Math.min(requestedHours, Math.ceil((electricityLast + 15 * 60 * 1000 - start.getTime()) / 3600000)))
+    ? Math.max(0, Math.min(requestedHours, Math.ceil((electricityLast + 15 * 60 * 1000 - start.getTime()) / 3600000)))
     : requestedHours;
   const slots = [];
 
@@ -399,12 +399,16 @@ function renderPlanner() {
     }
   }
 
-  els.planningRange.textContent = `${slots.length} uur vooruit`;
+  els.planningRange.textContent = slots.length === requestedHours
+    ? "24 uur vooruit"
+    : `${slots.length} van 24 uur vooruit`;
   els.plannerNote.textContent = hasLiveForecast
-    ? "Gepubliceerde EnergyZero-prijzen + Open-Meteo verwachting"
+    ? (slots.length === requestedHours
+      ? "Doorlopende planning op gepubliceerde stroomprijzen en Open-Meteo. Voor nog onbekende gasuren geldt het laatst bekende tarief."
+      : "De geladen stroomprijzen dekken nog geen 24 uur. De planning groeit zodra een nieuw prijsoverzicht met morgenprijzen is gepubliceerd.")
     : "Laatste waarden gebruikt; vernieuw voor een live planning";
   els.timelineAxis.innerHTML = slots.map((slot, index) =>
-    `<span>${index % 6 === 0 ? formatPlanTime(slot.time, index >= 24) : ""}</span>`
+    `<span>${index % 6 === 0 ? formatPlanTime(slot.time, slot.time.toDateString() !== start.toDateString()) : ""}</span>`
   ).join("");
   els.strategyTimeline.innerHTML = slots.map((slot, index) => {
     const changed = index > 0 && slot.strategy !== slots[index - 1].strategy && slot.strategy !== "unavailable";
@@ -438,7 +442,9 @@ function renderPlanner() {
     : `<div class="switch-empty">Geen schakelmomenten in de beschikbare periode.</div>`;
 }
 
+let lastLiveRefresh = 0;
 async function fetchLiveData() {
+  lastLiveRefresh = Date.now();
   els.refreshButton.classList.add("loading");
   liveParts = new Set();
   const jobs = [
@@ -522,3 +528,12 @@ els.resetButton.addEventListener("click", () => {
 populate();
 calculate();
 fetchLiveData();
+
+// Update the rolling horizon while the page stays open and after returning to the tab.
+const LIVE_REFRESH_INTERVAL = 15 * 60 * 1000;
+setInterval(() => {
+  if (!document.hidden) fetchLiveData();
+}, LIVE_REFRESH_INTERVAL);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - lastLiveRefresh >= LIVE_REFRESH_INTERVAL) fetchLiveData();
+});
