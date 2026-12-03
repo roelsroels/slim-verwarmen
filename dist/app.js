@@ -36,7 +36,7 @@ const els = Object.fromEntries(
     "fourHourSaving", "capacityStatus", "explanationTitle", "explanationText", "dataStatus",
     "weatherTime", "weatherNote", "refreshButton", "resetButton", "toast"
     , "planningRange", "nextSwitchText", "nextSwitchReason", "nextSwitchIcon",
-    "timelineAxis", "strategyTimeline", "temperatureLine", "plannerNote", "switchList",
+    "timelineAxis", "strategyTimeline", "temperatureLine", "timelineNow", "timelineNowTime", "plannerNote", "switchList",
     "assumptionElectricity", "assumptionGas", "assumptionOutside", "assumptionInsideTarget",
     "assumptionDuration", "assumptionEfficiency", "assumptionHeatLoss", "assumptionCop",
     "roomName", "roomArea", "locationName", "latitude", "longitude", "heatPumpEnabled",
@@ -366,10 +366,24 @@ function formatPlanTime(date, includeDay = false) {
     : { hour: "2-digit", minute: "2-digit" }).format(date);
 }
 
+let plannerStart = 0;
+let plannerSlotCount = 0;
+
+function updatePlannerNow(now = new Date()) {
+  const elapsed = now.getTime() - plannerStart;
+  const duration = plannerSlotCount * 3600000;
+  els.timelineNow.hidden = !plannerSlotCount || elapsed < 0 || elapsed >= duration;
+  if (els.timelineNow.hidden) return;
+  els.timelineNow.style.setProperty("--now-position", `${elapsed / duration * 100}%`);
+  els.timelineNowTime.dateTime = now.toISOString();
+  els.timelineNowTime.textContent = `Nu ${formatPlanTime(now)}`;
+}
+
 function renderPlanner() {
   if (!els.strategyTimeline) return;
   const start = new Date();
-  start.setMinutes(0, 0, 0);
+  // Preserve the current occurrence of a repeated hour when daylight saving ends.
+  start.setTime(start.getTime() - (start.getMinutes() * 60 + start.getSeconds()) * 1000 - start.getMilliseconds());
   const hasLiveForecast = forecast.electricity.length > 0 && forecast.weather.length > 0;
   const electricityLast = forecast.electricity.at(-1)?.time?.getTime() || 0;
   const requestedHours = 24;
@@ -421,6 +435,9 @@ function renderPlanner() {
   els.temperatureLine.innerHTML = slots.map((slot, index) =>
     `<span>${index % 3 === 0 && Number.isFinite(slot.outside) ? `${Number(slot.outside).toLocaleString("nl-NL", { maximumFractionDigits: 0 })}°` : ""}</span>`
   ).join("");
+  plannerStart = start.getTime();
+  plannerSlotCount = slots.length;
+  updatePlannerNow();
 
   const labelFor = (value) => value === "hp" ? state.heatPumpName : value === "gas" ? state.boilerName : "hybride verwarmen";
   if (switches.length) {
@@ -532,8 +549,14 @@ fetchLiveData();
 // Update the rolling horizon while the page stays open and after returning to the tab.
 const LIVE_REFRESH_INTERVAL = 15 * 60 * 1000;
 setInterval(() => {
+  if (!document.hidden) updatePlannerNow();
+}, 15 * 1000);
+setInterval(() => {
   if (!document.hidden) fetchLiveData();
 }, LIVE_REFRESH_INTERVAL);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && Date.now() - lastLiveRefresh >= LIVE_REFRESH_INTERVAL) fetchLiveData();
+  if (!document.hidden) {
+    updatePlannerNow();
+    if (Date.now() - lastLiveRefresh >= LIVE_REFRESH_INTERVAL) fetchLiveData();
+  }
 });
