@@ -249,10 +249,13 @@
               <small id="nextSwitchReason"></small>
             </div>
           </div>
-          <div class="timeline-viewport" aria-label="Verwarmingsadvies voor de komende uren">
-            <div class="timeline-axis" id="timelineAxis"></div>
-            <div class="strategy-timeline" id="strategyTimeline"></div>
-            <div class="temperature-line" id="temperatureLine"></div>
+          <div class="timeline-viewport" role="region" tabindex="0" aria-label="Verwarmingsadvies voor de komende uren">
+            <div class="timeline-track" id="timelineTrack">
+              <div class="timeline-axis" id="timelineAxis"></div>
+              <div class="strategy-timeline" id="strategyTimeline"></div>
+              <div class="temperature-line" id="temperatureLine"></div>
+              <div class="timeline-now" id="timelineNow" hidden><time id="timelineNowTime"></time></div>
+            </div>
           </div>
           <div class="planner-legend">
             <span><i class="blue"></i> <b id="legendHeatPump">Airco</b></span>

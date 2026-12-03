@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Europe/Amsterdam
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check JavaScript syntax
+        run: node --check dist/app.js
+      - name: Test the planning timeline
+        run: node --test scripts/test-planner.mjs
+      - name: Verify static deployment policy
+        run: node scripts/check-deployment.mjs --local

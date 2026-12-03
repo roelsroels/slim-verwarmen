@@ -1,5 +1,6 @@
 # Slim verwarmen
 
+[![Tests](https://github.com/roelsroels/slim-verwarmen/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/tests.yml)
 [![GitHub Pages](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml)
 [![CodeQL](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml)
 [![Deployment security](https://github.com/roelsroels/slim-verwarmen/actions/workflows/deployment-security.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/deployment-security.yml)
@@ -25,6 +26,10 @@ De doorlopende 24-uursplanner vergelijkt per uur de kosten van airco, gas en —
 ## Lokaal openen
 
 Serveer de map `dist/` met een eenvoudige statische webserver. Rechtstreeks openen als `file://` werkt voor de calculator, maar browsers kunnen dan externe API-aanvragen blokkeren.
+
+De tijdlijn toont `Nu HH:mm` op de precieze positie binnen het uur. De markering vernieuwt iedere 15 seconden en direct wanneer je terugkeert naar het tabblad, zonder extra gegevensaanvragen. Op een smal scherm schuift de markering mee met de horizontale tijdlijn; die is ook met het toetsenbord te bedienen.
+
+Controleer de planner met `node --test scripts/test-planner.mjs` en het publicatiebeleid met `node scripts/check-deployment.mjs --local` (Node.js 22+).
 
 ## Docker
 

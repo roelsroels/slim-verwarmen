@@ -163,7 +163,12 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 .next-switch span, .next-switch small { color: var(--muted); font-size: 12px; }
 .next-switch strong { font-size: 16px; }
 .timeline-viewport { margin-top: 28px; overflow-x: auto; padding: 12px 2px 9px; scrollbar-color: #4d554d transparent; }
-.timeline-axis, .strategy-timeline, .temperature-line { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(34px, 1fr); min-width: 880px; }
+.timeline-viewport:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 8px; }
+.timeline-track { position: relative; min-width: 880px; padding-top: 28px; }
+.timeline-now { position: absolute; inset: 0 0 30px; z-index: 4; pointer-events: none; }
+.timeline-now::before { content: ""; position: absolute; left: var(--now-position); top: 26px; bottom: 0; border-left: 2px solid var(--danger); box-shadow: 0 0 0 1px var(--bg); }
+.timeline-now time { position: absolute; left: clamp(0px, var(--now-position), calc(100% - 6.5rem)); width: 6.5rem; padding: 3px 6px; border-radius: 6px; background: var(--danger); color: var(--bg); font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap; }
+.timeline-axis, .strategy-timeline, .temperature-line { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(34px, 1fr); }
 .timeline-axis { height: 28px; align-items: start; color: #747c74; font-size: 10px; }
 .timeline-axis span { position: relative; white-space: nowrap; }
 .timeline-axis span::before { content: ""; position: absolute; left: 0; top: 16px; height: 8px; border-left: 1px solid var(--line); }
