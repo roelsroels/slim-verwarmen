@@ -1,5 +1,6 @@
 services:
   slim-verwarmen:
+    image: slim-verwarmen:local
     build:
       context: .
     container_name: slim-verwarmen

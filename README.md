@@ -1,6 +1,7 @@
 # Slim verwarmen
 
 [![Tests](https://github.com/roelsroels/slim-verwarmen/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/tests.yml)
+[![Container security](https://github.com/roelsroels/slim-verwarmen/actions/workflows/container-security.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/container-security.yml)
 [![GitHub Pages](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/github-pages.yml)
 [![CodeQL](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/codeql.yml)
 [![Deployment security](https://github.com/roelsroels/slim-verwarmen/actions/workflows/deployment-security.yml/badge.svg?branch=main)](https://github.com/roelsroels/slim-verwarmen/actions/workflows/deployment-security.yml)
@@ -38,6 +39,15 @@ docker compose up -d --build
 ```
 
 Open daarna `http://<docker-host>:5080`. De container gebruikt Nginx, draait met een read-only bestandssysteem en heeft een ingebouwde healthcheck. Nginx proxy't alleen de publieke EnergyZero-prijsaanvraag via hetzelfde origin, zodat browsers deze niet door CORS blokkeren. De upstreamverbinding gebruikt expliciet HTTP/1.1, zoals de huidige EnergyZero/Envoy-endpoint vereist.
+
+De basis is de ondersteunde Nginx stable/Alpine-image, vastgezet op een digest. De build neemt beschikbare Alpine-beveiligingsupdates mee. De [Container security-workflow](.github/workflows/container-security.yml) bouwt de productie-image bij pushes naar `main`, pull requests, wekelijks en handmatig. Trivy scant OS- en taalpakketten en laat de check falen bij HIGH- of CRITICAL-kwetsbaarheden met een beschikbare fix. Acties zijn vastgezet op commit-SHA's en de job gebruikt alleen leesrechten. De badge is geen algemene beveiligingsgarantie.
+
+Een repositorywijziging werkt een draaiende container niet automatisch bij. Pas containerpatches toe met een nieuwe build en deployment:
+
+```bash
+docker compose build --pull slim-verwarmen
+docker compose up -d --no-deps slim-verwarmen
+```
 
 Stoppen:
 
